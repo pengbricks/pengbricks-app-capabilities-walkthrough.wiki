@@ -4,9 +4,9 @@ Capability Atlas is a Databricks App with 45 hands-on guides to the Databricks p
 
 Each guide has three parts:
 
-1. **A one-page guide** that explains the pattern and the steps to show it.
-2. **Reference code**: a Declarative Automation Bundle under `reference/` that you can deploy to your own workspace.
-3. **An actual run** of that code, linked from the guide. A **Quick run** button starts the job again from the app.
+1. **A visual walkthrough** that explains the pattern on screen, step by step.
+2. **Runs you can open**: the guide page's **Run it** card links to the latest job run, the guide's workspace folder, its `00_start_here` notebook, and any pipeline. **Quick run** starts the job again from the app.
+3. **Reference code**: a Declarative Automation Bundle under `reference/` that you can deploy to your own workspace. Each guide has its own folder of notebooks, which the job runs and which you can also run one at a time.
 
 Most guides also have an on-screen visual walkthrough, key functions with hover descriptions, and links to the Databricks documentation.
 

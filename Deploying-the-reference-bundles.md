@@ -36,6 +36,20 @@ Each workspace deploys its own copy, and runs, tables, and run history stay in t
 
 **Deploying one checkout to two workspaces:** bundle state is cached locally by target, not by workspace. If you deploy the same folder to two workspaces with the same target, the second deploy reads the first workspace's state. Use a separate target per workspace, or deploy each workspace from its own copy of `reference/`.
 
+## Guide folders and notebooks
+
+Each guide deploys as a workspace folder, `<bundle files>/guides/<slug>/`. It holds `00_start_here`, then one numbered notebook per job task, plus `pipeline/` when the guide has a pipeline. The guide page's **Run it** card links to the folder and to `00_start_here`.
+
+- **In the job:** the job's parameters fill each notebook's widgets.
+- **On its own:** open any notebook and Run all. Blank widgets take the deployed job's parameter defaults, so deploy the bundle first. Type a value into a widget to override it for one run.
+- **Pipelines:** the job runs the pipeline, then a notebook inspects the results. Run that notebook on its own and it starts the pipeline update itself.
+- **Steps that depend on an earlier job task** compute the value directly when run on their own.
+- Run standalone notebooks on serverless environment version 4 or later. Older environments ship an older Python and SDK.
+
+## Reruns
+
+Every job is safe to run again without clearing anything first. Sample and result tables keep their row counts on a rerun; only run-log, audit, and history tables grow. Landed files use fixed names, quarantine writes replace their own rows, and Genie spaces, shares, and groups are updated by name.
+
 ## Serving endpoints
 
 The real-time scoring, agent, and model release guides create serving endpoints. Run the teardown job after the demo (`capability_guides_realtime_scoring_teardown`, `capability_guides_agent_teardown`). The model release bundle has no teardown, so delete its endpoint by hand:
